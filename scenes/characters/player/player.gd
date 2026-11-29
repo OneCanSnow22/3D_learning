@@ -17,6 +17,7 @@ const MAX_ANGLE_LOOK_DOWN:=deg_to_rad(-70)
 @export var bob_smoothness: float = 12.0
 @export var bob_transition_speed: float = 7.0
 @onready var camera: Camera3D = %Camera3D
+@onready var animation_player: AnimationPlayer = $human/AnimationPlayer
 var input_dir:=Vector2.ZERO
 var normal_fov: float
 var camera_base_position: Vector3
@@ -53,6 +54,11 @@ func _physics_process(delta: float) -> void:
 		velocity.z=move_toward(velocity.z,desired_velocity.z,acceleration*delta)
 	var target_fov: float = normal_fov +15 if is_running else normal_fov
 	camera.fov=move_toward(camera.fov,target_fov,acceleration*fov_transition_multiplier*delta)
+	var horizontal_velocity:=Vector3(velocity.x,0,velocity.z)
+	if horizontal_velocity.length_squared()>0.1 and is_on_floor():
+		animation_player.play("run")
+	else:
+		animation_player.play("idle")
 	move_and_slide()
 	update_head_bob(delta, is_running)
 

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cviexqlqid7h0"]
 
 [ext_resource type="Script" uid="uid://bq7vm5313isvn" path="res://scenes/characters/player/player.gd" id="1_7uws0"]
+[ext_resource type="PackedScene" uid="uid://c8ln6x2e4lg73" path="res://assets/meshs/characters/human.glb" id="2_t61fv"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hvjjq"]
 margin = 0.3
@@ -21,6 +22,22 @@ shape = SubResource("CapsuleShape3D_hvjjq")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1689758177]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5831585, -0.41205776)
 current = true
 near = 0.001
+
+[node name="human" parent="." unique_id=602020548 instance=ExtResource("2_t61fv")]
+
+[node name="Skeleton3D" parent="human/骨架" parent_id_path=PackedInt32Array(602020548, 972963521) index="0" unique_id=189429189]
+bones/0/position = Vector3(0, 0.6955935, -0.06449078)
+bones/1/rotation = Quaternion(-0.3344889, -0.3016543, 0.75002515, 0.48433906)
+bones/2/rotation = Quaternion(-0.4970591, 0.09988369, 0.07024917, 0.8590813)
+bones/4/rotation = Quaternion(-0.040436953, 0.121224016, -0.92978334, 0.34521392)
+bones/5/rotation = Quaternion(-0.52654064, 0.07477534, -0.047201212, 0.8455386)
+bones/7/rotation = Quaternion(-0.16627517, 1.1754981e-07, -1.9821542e-08, 0.9860794)
+bones/9/rotation = Quaternion(0.018043475, -0.072142355, 0.9943625, 0.07558647)
+bones/10/rotation = Quaternion(0.17903867, -0.0043077273, 0.043212548, 0.9828832)
+bones/12/rotation = Quaternion(-0.01804349, -0.072142355, 0.9943625, -0.07558647)
+bones/13/rotation = Quaternion(0.17903869, 0.004307726, -0.04321254, 0.9828832)
+
+[editable path="human"]
