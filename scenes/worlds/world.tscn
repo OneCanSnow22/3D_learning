@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://xmm2gs4m0qvr" path="res://scenes/UI/cursor.tscn" id="2_mnksr"]
 [ext_resource type="PackedScene" uid="uid://u0ob5bs7ra4f" path="res://scenes/levels/level_01_welcome.tscn" id="2_sqeqr"]
-[ext_resource type="PackedScene" uid="uid://cviexqlqid7h0" path="res://scenes/characters/player/player.tscn" id="3_sqeqr"]
+[ext_resource type="PackedScene" uid="uid://dgl86rhcftvnm" path="res://scenes/characters/enemies/goblin.tscn" id="3_sqeqr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2g0uq"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -29,4 +29,5 @@ shadow_enabled = true
 
 [node name="Level-01-welcome" parent="." unique_id=1333978081 instance=ExtResource("2_sqeqr")]
 
-[node name="Player" parent="." unique_id=169868713 instance=ExtResource("3_sqeqr")]
+[node name="Goblin" parent="." unique_id=934665464 instance=ExtResource("3_sqeqr")]
+transform = Transform3D(0.41871095, 0, -0.90811956, 0, 1, 0, 0.90811956, 0, 0.41871095, 2, 0, 8)
